@@ -277,6 +277,34 @@ export class Renderer {
         this.ctx.restore();
     }
 
+    // Draw pause overlay
+    drawPauseOverlay() {
+        // Dim the screen
+        this.ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+        // Draw PAUSED text
+        this.ctx.save();
+        this.ctx.font = '48px "Press Start 2P", monospace';
+        this.ctx.fillStyle = '#e94560';
+        this.ctx.strokeStyle = '#0f3460';
+        this.ctx.lineWidth = 4;
+        this.ctx.textAlign = 'center';
+
+        const x = this.canvas.width / 2;
+        const y = this.canvas.height / 2;
+
+        this.ctx.strokeText('PAUSED', x, y);
+        this.ctx.fillText('PAUSED', x, y);
+
+        // Draw instruction
+        this.ctx.font = '12px "Press Start 2P", monospace';
+        this.ctx.fillStyle = '#fff';
+        this.ctx.fillText('Click to resume', x, y + 50);
+
+        this.ctx.restore();
+    }
+
     // Draw audio level meter
     drawAudioMeter(level) {
         const meterWidth = 150;

@@ -5,6 +5,7 @@ export const GameState = {
     CALIBRATING: 'calibrating',
     ROUND_START: 'round_start',
     PLAYING: 'playing',
+    PAUSED: 'paused',
     ROUND_END: 'round_end',
     GAME_OVER: 'game_over'
 };
@@ -235,5 +236,22 @@ export class Game {
     // Check if in active game (not title or game over)
     isActive() {
         return this.state !== GameState.TITLE && this.state !== GameState.GAME_OVER;
+    }
+
+    // Toggle pause state
+    togglePause() {
+        if (this.state === GameState.PLAYING) {
+            this.state = GameState.PAUSED;
+            return true;
+        } else if (this.state === GameState.PAUSED) {
+            this.state = GameState.PLAYING;
+            return false;
+        }
+        return null;
+    }
+
+    // Check if paused
+    isPaused() {
+        return this.state === GameState.PAUSED;
     }
 }

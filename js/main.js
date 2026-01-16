@@ -85,6 +85,9 @@ class FingerFireGame {
         this.startBtn.addEventListener('click', () => this.startGame());
         this.restartBtn.addEventListener('click', () => this.restartGame());
 
+        // Click on canvas to pause/unpause
+        this.canvas.addEventListener('click', () => this.togglePause());
+
         // Handle window resize
         window.addEventListener('resize', () => {
             this.renderer.resize();
@@ -126,6 +129,13 @@ class FingerFireGame {
         this.gameoverScreen.classList.add('hidden');
         this.birdSpawner.clear();
         this.game.restart();
+    }
+
+    togglePause() {
+        const result = this.game.togglePause();
+        if (result !== null) {
+            // Paused or unpaused successfully
+        }
     }
 
     updateCalibrationStatus(type, ready) {
@@ -322,8 +332,13 @@ class FingerFireGame {
         }
 
         // Draw audio meter
-        if (this.game.isActive()) {
+        if (this.game.isActive() && !this.game.isPaused()) {
             this.renderer.drawAudioMeter(this.audioDetector.getLevel());
+        }
+
+        // Draw pause overlay
+        if (this.game.isPaused()) {
+            this.renderer.drawPauseOverlay();
         }
     }
 
