@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finger Fire - Duck Hunt with Finger Guns</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Hidden video element for webcam -->
+        <video id="webcam" autoplay playsinline></video>
+
+        <!-- Main game canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- CRT scanline overlay -->
+        <div id="scanlines"></div>
+
+        <!-- Permission request screen -->
+        <div id="permission-screen" class="screen">
+            <div class="retro-box">
+                <h1>FINGER FIRE</h1>
+                <p class="subtitle">A Duck Hunt Tribute</p>
+                <div class="instructions">
+                    <p>Make a finger gun gesture to aim</p>
+                    <p>Say "BANG!" to shoot the birds</p>
+                </div>
+                <button id="start-btn" class="retro-btn">START GAME</button>
+                <p class="permission-note">Requires camera & microphone access</p>
+            </div>
+        </div>
+
+        <!-- Calibration screen -->
+        <div id="calibration-screen" class="screen hidden">
+            <div class="retro-box">
+                <h2>CALIBRATING...</h2>
+                <p>Show your finger gun to the camera</p>
+                <div id="calibration-status">
+                    <span id="hand-status">✗ Hand detected</span>
+                    <span id="gesture-status">✗ Finger gun ready</span>
+                    <span id="audio-status">✗ Microphone ready</span>
+                </div>
+                <p class="hint">Point at the screen like a cowboy!</p>
+            </div>
+        </div>
+
+        <!-- Game Over screen -->
+        <div id="gameover-screen" class="screen hidden">
+            <div class="retro-box">
+                <h1>GAME OVER</h1>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <p>Birds Hit: <span id="birds-hit">0</span></p>
+                <button id="restart-btn" class="retro-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <div id="score-display">SCORE: <span id="score">0</span></div>
+            <div id="round-display">ROUND: <span id="round">1</span>/10</div>
+            <div id="birds-display">BIRDS: <span id="birds-left">5</span></div>
+        </div>
+
+        <!-- Audio level indicator -->
+        <div id="audio-meter" class="hidden">
+            <div id="audio-level"></div>
+        </div>
+    </div>
+
+    <!-- MediaPipe Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+
+    <!-- Game Scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+/* Retro Gaming Font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    font-family: 'Press Start 2P', cursive;
+    overflow: hidden;
+    color: #fff;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Hidden webcam video */
+#webcam {
+    display: none;
+}
+
+/* Main game canvas */
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* CRT Scanline Effect */
+#scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    z-index: 100;
+}
+
+#scanlines::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 0%,
+        rgba(0, 0, 0, 0.3) 100%
+    );
+}
+
+/* Screens */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.screen.hidden {
+    display: none;
+}
+
+/* Retro Box */
+.retro-box {
+    background: #1a1a2e;
+    border: 4px solid #e94560;
+    padding: 40px;
+    text-align: center;
+    box-shadow:
+        0 0 0 4px #1a1a2e,
+        0 0 0 8px #16213e,
+        0 0 40px rgba(233, 69, 96, 0.3);
+}
+
+.retro-box h1 {
+    font-size: 48px;
+    color: #e94560;
+    text-shadow:
+        4px 4px 0 #0f3460,
+        -2px -2px 0 #ff6b6b;
+    margin-bottom: 10px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.retro-box h2 {
+    font-size: 24px;
+    color: #e94560;
+    margin-bottom: 20px;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.subtitle {
+    font-size: 12px;
+    color: #0f3460;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.instructions {
+    margin: 30px 0;
+    padding: 20px;
+    background: rgba(15, 52, 96, 0.5);
+    border: 2px dashed #0f3460;
+}
+
+.instructions p {
+    font-size: 10px;
+    line-height: 2.5;
+    color: #eaeaea;
+}
+
+/* Retro Button */
+.retro-btn {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 16px;
+    padding: 15px 40px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    position: relative;
+    transition: all 0.1s;
+    box-shadow:
+        0 6px 0 #0f3460,
+        0 8px 10px rgba(0, 0, 0, 0.4);
+}
+
+.retro-btn:hover {
+    background: #ff6b6b;
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 0 #0f3460,
+        0 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+.retro-btn:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 2px 0 #0f3460,
+        0 4px 5px rgba(0, 0, 0, 0.4);
+}
+
+.permission-note {
+    margin-top: 20px;
+    font-size: 8px;
+    color: #666;
+}
+
+/* Calibration Status */
+#calibration-status {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
+    text-align: left;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+#calibration-status span {
+    font-size: 10px;
+    color: #e94560;
+    transition: color 0.3s;
+}
+
+#calibration-status span.ready {
+    color: #4ecca3;
+}
+
+.hint {
+    font-size: 8px;
+    color: #666;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 40;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, transparent 100%);
+}
+
+#hud.hidden {
+    display: none;
+}
+
+#hud > div {
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #000;
+}
+
+#score-display span {
+    color: #ffd700;
+}
+
+#round-display span {
+    color: #4ecca3;
+}
+
+#birds-display span {
+    color: #e94560;
+}
+
+/* Audio Meter */
+#audio-meter {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 150px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #0f3460;
+    z-index: 40;
+}
+
+#audio-meter.hidden {
+    display: none;
+}
+
+#audio-level {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4ecca3 0%, #ffd700 50%, #e94560 100%);
+    transition: width 0.05s;
+}
+
+/* Muzzle Flash Effect */
+.muzzle-flash {
+    position: absolute;
+    pointer-events: none;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(
+        circle,
+        #fff 0%,
+        #ffd700 30%,
+        #e94560 60%,
+        transparent 70%
+    );
+    border-radius: 50%;
+    animation: flash 0.15s ease-out forwards;
+    z-index: 45;
+}
+
+@keyframes flash {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* Hit Effect */
+.hit-effect {
+    position: absolute;
+    font-size: 16px;
+    color: #ffd700;
+    text-shadow: 2px 2px 0 #e94560;
+    animation: hitFloat 0.8s ease-out forwards;
+    z-index: 45;
+    pointer-events: none;
+}
+
+@keyframes hitFloat {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+}
+
+/* Round Banner */
+#round-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32px;
+    color: #e94560;
+    text-shadow: 4px 4px 0 #0f3460;
+    z-index: 45;
+    animation: roundPop 2s ease-out forwards;
+}
+
+@keyframes roundPop {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    20% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    80% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+/* Game Over Screen */
+#gameover-screen .retro-box h1 {
+    animation: gameOver 0.5s ease-out;
+}
+
+@keyframes gameOver {
+    0% { transform: scale(3); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#final-score, #birds-hit {
+    color: #ffd700;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .retro-box {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .retro-box h1 {
+        font-size: 24px;
+    }
+
+    .instructions p {
+        font-size: 8px;
+    }
+
+    .retro-btn {
+        font-size: 12px;
+        padding: 12px 24px;
+    }
+
+    #hud > div {
+        font-size: 10px;
+    }
+}
