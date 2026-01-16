@@ -37,6 +37,7 @@ class FingerFireGame {
         // Buttons
         this.startBtn = document.getElementById('start-btn');
         this.restartBtn = document.getElementById('restart-btn');
+        this.fullscreenBtn = document.getElementById('fullscreen-btn');
 
         // Core systems
         this.renderer = new Renderer(this.canvas, this.video);
@@ -88,6 +89,12 @@ class FingerFireGame {
         // Click on canvas to pause/unpause
         this.canvas.addEventListener('click', () => this.togglePause());
 
+        // Fullscreen toggle
+        this.fullscreenBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.toggleFullscreen();
+        });
+
         // Handle window resize
         window.addEventListener('resize', () => {
             this.renderer.resize();
@@ -135,6 +142,26 @@ class FingerFireGame {
         const result = this.game.togglePause();
         if (result !== null) {
             // Paused or unpaused successfully
+        }
+    }
+
+    toggleFullscreen() {
+        const container = document.getElementById('game-container');
+
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+            // Enter fullscreen
+            if (container.requestFullscreen) {
+                container.requestFullscreen();
+            } else if (container.webkitRequestFullscreen) {
+                container.webkitRequestFullscreen();
+            }
+        } else {
+            // Exit fullscreen
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
         }
     }
 
